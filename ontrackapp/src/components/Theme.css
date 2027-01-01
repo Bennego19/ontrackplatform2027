@@ -34,6 +34,16 @@ body textarea:focus {
   outline: none;
 }
 
+body button {
+  font-family: inherit;
+}
+
+body button:focus-visible,
+body a:focus-visible {
+  outline: 3px solid rgba(87, 9, 11, 0.35);
+  outline-offset: 2px;
+}
+
 .manage-students-container,
 .manage-mentors-container,
 .manage-mentorship-container,
@@ -167,27 +177,159 @@ body textarea:focus {
   background: rgba(87, 9, 11, 0.04);
 }
 
+.user-dashboard,
 .mentor-dashboard {
-  background: var(--ontrack-page);
+  min-height: 100vh;
+  color: var(--ontrack-text);
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
 }
 
-.mentor-dashboard .dashboard-sidebar {
-  background: var(--ontrack-black);
-  border-color: var(--ontrack-burgundy);
+.user-dashboard {
+  background: var(--ontrack-page) !important;
+}
+
+.mentor-dashboard {
+  background: var(--ontrack-page) !important;
+}
+
+.user-dashboard-sidebar,
+.mentor-dashboard-sidebar {
+  background: var(--ontrack-black) !important;
+  border-right: 4px solid var(--ontrack-burgundy) !important;
+  box-shadow: none !important;
   color: var(--ontrack-white);
 }
 
-.mentor-dashboard .dashboard-sidebar .welcome-text,
-.mentor-dashboard .dashboard-sidebar .user-info,
-.mentor-dashboard .dashboard-sidebar .user-details,
-.mentor-dashboard .dashboard-sidebar .nav-tab {
-  color: rgba(255, 255, 255, 0.78);
+.user-dashboard-sidebar h1,
+.user-dashboard-sidebar p,
+.user-dashboard-sidebar span,
+.mentor-dashboard-sidebar h1,
+.mentor-dashboard-sidebar p,
+.mentor-dashboard-sidebar span {
+  color: rgba(255, 255, 255, 0.78) !important;
 }
 
-.mentor-dashboard .dashboard-sidebar .nav-tab:hover,
-.mentor-dashboard .dashboard-sidebar .nav-tab.active {
-  background: var(--ontrack-burgundy);
-  color: var(--ontrack-white);
+.user-dashboard-sidebar button[aria-current='page'],
+.mentor-dashboard-sidebar button[aria-current='page'] {
+  background: var(--ontrack-burgundy) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: var(--ontrack-white) !important;
+  transform: none !important;
+}
+
+.user-dashboard-sidebar button:not([aria-current]),
+.mentor-dashboard-sidebar button:not([aria-current]) {
+  background: transparent !important;
+  box-shadow: none !important;
+  color: rgba(255, 255, 255, 0.78) !important;
+  transform: none !important;
+}
+
+.user-dashboard-sidebar button:hover,
+.mentor-dashboard-sidebar button:hover {
+  background: var(--ontrack-burgundy-dark) !important;
+  color: var(--ontrack-white) !important;
+  transform: none !important;
+}
+
+.user-dashboard-sidebar button:last-child,
+.mentor-dashboard-sidebar button:last-child {
+  background: var(--ontrack-burgundy) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.user-dashboard-sidebar button:last-child:hover,
+.mentor-dashboard-sidebar button:last-child:hover {
+  background: var(--ontrack-burgundy-dark) !important;
+}
+
+.user-dashboard-sidebar > div:first-child > div:first-child,
+.mentor-dashboard-sidebar > div:first-child > div:first-child {
+  background: var(--ontrack-burgundy) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  animation: none !important;
+}
+
+.user-dashboard-main,
+.mentor-dashboard-main {
+  background: var(--ontrack-page) !important;
+  color: var(--ontrack-text);
+}
+
+.user-dashboard-main h1,
+.user-dashboard-main h2,
+.user-dashboard-main h3,
+.user-dashboard-main h4,
+.mentor-dashboard-main h1,
+.mentor-dashboard-main h2,
+.mentor-dashboard-main h3,
+.mentor-dashboard-main h4 {
+  background: none !important;
+  color: var(--ontrack-black) !important;
+  font-family: Georgia, 'Times New Roman', serif;
+  -webkit-text-fill-color: var(--ontrack-black) !important;
+}
+
+.user-dashboard-main button,
+.mentor-dashboard-main button {
+  background: var(--ontrack-burgundy) !important;
+  border-color: var(--ontrack-burgundy) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  color: var(--ontrack-white) !important;
+}
+
+.user-dashboard-main button:hover:not(:disabled),
+.mentor-dashboard-main button:hover:not(:disabled) {
+  background: var(--ontrack-burgundy-dark) !important;
+  border-color: var(--ontrack-burgundy-dark) !important;
+}
+
+.user-dashboard-main button:disabled,
+.mentor-dashboard-main button:disabled {
+  opacity: 0.6;
+}
+
+.user-dashboard-main div[style*='box-shadow'],
+.mentor-dashboard-main div[style*='box-shadow'] {
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06) !important;
+}
+
+.user-dashboard-login,
+.mentor-dashboard-login {
+  background: var(--ontrack-page) !important;
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+
+.user-dashboard-login-card,
+.mentor-dashboard-login-card {
+  background: var(--ontrack-white) !important;
+  border: 1px solid var(--ontrack-border) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12) !important;
+}
+
+.user-dashboard-login h1,
+.mentor-dashboard-login h1 {
+  background: none !important;
+  color: var(--ontrack-burgundy) !important;
+  font-family: Georgia, 'Times New Roman', serif;
+  -webkit-text-fill-color: var(--ontrack-burgundy) !important;
+}
+
+.user-dashboard-login button,
+.mentor-dashboard-login button {
+  background: var(--ontrack-burgundy) !important;
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+
+.user-dashboard-login button:hover:not(:disabled),
+.mentor-dashboard-login button:hover:not(:disabled) {
+  background: var(--ontrack-burgundy-dark) !important;
 }
 
 .announcements-root {

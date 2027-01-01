@@ -2620,8 +2620,8 @@ const renderProjects = () => {
 
   // Login form component
   const renderLoginForm = () => (
-    <div style={styles.loginContainer}>
-      <div style={styles.loginCard}>
+    <div className="user-dashboard-login" style={styles.loginContainer}>
+      <div className="user-dashboard-login-card" style={styles.loginCard}>
         <h1 style={styles.loginTitle}>Academic Portal Login</h1>
         <p style={styles.loginSubtitle}>
           Access your personalized learning dashboard
@@ -2715,8 +2715,8 @@ const renderProjects = () => {
 
   // Main dashboard component
   const renderDashboardLayout = () => (
-    <div style={styles.container}>
-      <div style={{
+    <div className="user-dashboard" style={styles.container}>
+      <div className="user-dashboard-sidebar" style={{
         ...styles.sidebar,
         ...(isMobile ? styles.sidebarMobile : {}),
         ...(isMobile && isMobileSidebarOpen ? styles.sidebarMobileOpen : {})
@@ -2789,7 +2789,7 @@ const renderProjects = () => {
           Sign Out
         </button>
       </div>
-      <div style={styles.mainContent}>
+      <div className="user-dashboard-main" style={styles.mainContent}>
         {isMobile && (
           <button
             onClick={toggleMobileSidebar}

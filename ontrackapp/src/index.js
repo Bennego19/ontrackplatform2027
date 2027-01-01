@@ -5,6 +5,7 @@ import App from './App';
 import ErrorBoundary from './components/ErrorBoundary';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './tailwind.css';
+import './components/Theme.css';
 import { installApiAuthentication } from './services/apiAuthentication';
 installApiAuthentication();
 const root = ReactDOM.createRoot(document.getElementById('root'));

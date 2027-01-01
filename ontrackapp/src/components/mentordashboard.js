@@ -1923,8 +1923,8 @@ const MentorDashboard = () => {
 
   // Login form component
   const renderLoginForm = () => (
-    <div style={styles.loginContainer}>
-      <div style={styles.loginCard}>
+    <div className="mentor-dashboard-login" style={styles.loginContainer}>
+      <div className="mentor-dashboard-login-card" style={styles.loginCard}>
         <h1 style={styles.loginTitle}>Mentor Portal Login</h1>
         <p style={styles.loginSubtitle}>
           Access your mentor management dashboard
@@ -2018,8 +2018,8 @@ const MentorDashboard = () => {
 
   // Main dashboard component
   const renderDashboardLayout = () => (
-    <div style={styles.container}>
-      <div style={styles.sidebar}>
+    <div className="mentor-dashboard" style={styles.container}>
+      <div className="mentor-dashboard-sidebar" style={styles.sidebar}>
         <div style={styles.welcomeSection}>
           <div style={styles.avatar}>
             {userData ? 
@@ -2050,6 +2050,7 @@ const MentorDashboard = () => {
           {navigationTabs.map((tab) => (
             <button
               key={tab.id}
+              aria-current={activeTab === tab.id ? 'page' : undefined}
               onClick={() => setActiveTab(tab.id)}
               style={{
                 ...styles.navTab,
@@ -2086,7 +2087,7 @@ const MentorDashboard = () => {
           Sign Out
         </button>
       </div>
-      <div style={styles.mainContent}>
+      <div className="mentor-dashboard-main" style={styles.mainContent}>
         {error && <div role="alert" style={styles.error}>{error} <button type="button" onClick={() => setError('')}>Dismiss</button></div>}
         {renderTabContent()}
       </div>
