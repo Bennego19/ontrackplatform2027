@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { tokenManager } from "../services/authMiddleware";
 import DocumentDownloadButton from './DocumentDownloadButton';
+import DocumentViewer from './DocumentViewer';
 import "./OnboardStudent.css";
 
 export default function ManageResources() {
@@ -23,6 +24,8 @@ export default function ManageResources() {
   const [successMessage, setSuccessMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
+  const [selectedDocument, setSelectedDocument] = useState(null);
+  const [selectedDocumentTitle, setSelectedDocumentTitle] = useState('');
 
 
   // Helper: extract field-specific errors
@@ -527,7 +530,15 @@ export default function ManageResources() {
                             <td>{resource.description}</td>
                             <td>
                               {resource.websiteLink && <a href={resource.websiteLink} target="_blank" rel="noopener noreferrer">{resource.websiteLink}</a>}
-                              {resource.document?.relativePath && <DocumentDownloadButton url={resource.document.relativePath}>{resource.document.fileName}</DocumentDownloadButton>}
+                              {resource.document?.relativePath && (
+                                <div>
+                                  <button type="button" onClick={() => {
+                                    setSelectedDocument(resource.document.relativePath);
+                                    setSelectedDocumentTitle(resource.name);
+                                  }}>View document</button>
+                                  <DocumentDownloadButton url={resource.document.relativePath}>{resource.document.fileName}</DocumentDownloadButton>
+                                </div>
+                              )}
                             </td>
                             <td>{resource.program}</td>
                             <td>{resource.track}</td>
@@ -705,6 +716,16 @@ export default function ManageResources() {
           </div>
         </div>
       </div>
+      {selectedDocument && (
+        <DocumentViewer
+          url={selectedDocument}
+          title={selectedDocumentTitle}
+          onClose={() => {
+            setSelectedDocument(null);
+            setSelectedDocumentTitle('');
+          }}
+        />
+      )}
     </div>
   );
 }

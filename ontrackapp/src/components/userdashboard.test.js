@@ -258,6 +258,8 @@ describe('UserDashboard Component - Thorough Testing', () => {
       expect(screen.getByText('CSS Guide')).toBeInTheDocument();
       fireEvent.click(screen.getByText('CSS Guide'));
       expect(screen.getByRole('link', { name: 'Open website' })).toHaveAttribute('href', 'https://example.test/guide');
+      fireEvent.click(screen.getByRole('button', { name: 'Read / View Document' }));
+      expect(screen.getByTestId('document-viewer')).toHaveTextContent('/documents/resource1.pdf');
     });
 
     test('does not render unsafe resource links', async () => {

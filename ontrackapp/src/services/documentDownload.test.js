@@ -1,4 +1,4 @@
-import { downloadDocument } from './documentDownload';
+import { downloadDocument, fetchDocument } from './documentDownload';
 
 test('downloads a same-origin API file without sending the token to external URLs', async () => {
   const originalFetch = window.fetch;
@@ -28,5 +28,20 @@ test('downloads a same-origin API file without sending the token to external URL
     URL.revokeObjectURL = originalRevoke;
     click.mockRestore();
     vi.useRealTimers();
+  }
+});
+
+test('fetches a document for inline viewing with the current user token', async () => {
+  const originalFetch = window.fetch;
+  localStorage.setItem('authToken', 'local-test-token');
+  const blob = new Blob(['guide'], { type: 'application/pdf' });
+  window.fetch = vi.fn().mockResolvedValue({ ok: true, blob: async () => blob });
+  try {
+    await expect(fetchDocument('/api/files/507f1f77bcf86cd799439011')).resolves.toBe(blob);
+    expect(window.fetch.mock.calls[0][0]).toBe(`${window.location.origin}/api/files/507f1f77bcf86cd799439011?view=true`);
+    expect(window.fetch.mock.calls[0][1].headers.Authorization).toBe('Bearer local-test-token');
+  } finally {
+    localStorage.removeItem('authToken');
+    window.fetch = originalFetch;
   }
 });

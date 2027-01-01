@@ -8,6 +8,11 @@ export async function list(userType, user) {
   return (await db()).collection('resources').find(query).toArray();
 }
 
+export async function get(id, userType, user) {
+  const query = { _id: new ObjectId(id), ...(userType === 'admins' ? {} : contentVisibility(user)) };
+  return (await db()).collection('resources').findOne(query);
+}
+
 export async function create(fields, file) {
   const database = await db();
   let uploaded;

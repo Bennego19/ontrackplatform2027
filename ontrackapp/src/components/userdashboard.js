@@ -35,6 +35,7 @@ const UserDashboard = () => {
   const [selectedResource, setSelectedResource] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedDocument, setSelectedDocument] = useState(null);
+  const [selectedDocumentTitle, setSelectedDocumentTitle] = useState('Document');
   const [notices, setNotices] = useState([]);
   const [noticesLoading, setNoticesLoading] = useState(false);
   const [selectedNotice, setSelectedNotice] = useState(null);
@@ -65,14 +66,16 @@ const UserDashboard = () => {
   };
 
   // Modal functions
-  const openDocumentModal = (documentLink) => {
+  const openDocumentModal = (documentLink, title) => {
     setSelectedDocument(documentLink);
+    setSelectedDocumentTitle(title || 'Document');
     setIsModalOpen(true);
   };
 
   const closeDocumentModal = () => {
     setIsModalOpen(false);
     setSelectedDocument(null);
+    setSelectedDocumentTitle('Document');
   };
 
   const fetchNotices = async () => {
@@ -1175,11 +1178,12 @@ const renderModules = () => {
 const renderResources = () => {
   const resourceList = resources;
   const websiteLink = safeWebsiteLink(selectedResource?.websiteLink);
+  const selectedResourceName = selectedResource?.assessmentname || selectedResource?.name || 'Learning resource';
 
   return (
     <div>
       <h1 style={styles.contentHeader}>Learning Resources</h1>
-      <p style={styles.subtitle}>Educational materials for {userData?.program} - {userData?.track}</p>
+      <p style={styles.subtitle}>Study guides and educational materials for {userData?.program} - {userData?.track}</p>
 
       {resourceList && resourceList.length > 0 ? (
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr', gap: '24px', marginTop: '20px', height: '70vh' }}>
@@ -1190,8 +1194,8 @@ const renderResources = () => {
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {resourceList.map((resource, index) => (
-                <div key={resource._id || index} onClick={() => setSelectedResource(resource)} style={{ padding: '16px', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: selectedResource?.assessmentname === resource.assessmentname ? '#ebf8ff' : '#ffffff', cursor: 'pointer', transition: 'all 0.2s ease', borderLeft: selectedResource?.assessmentname === resource.assessmentname ? '4px solid #4299e1' : '1px solid #e2e8f0' }}>
-                  <div style={{ fontSize: '16px', fontWeight: '600', color: selectedResource?.assessmentname === resource.assessmentname ? '#2b6cb0' : '#1a202c', marginBottom: '6px' }}>{resource.assessmentname}</div>
+                <div key={resource._id || index} onClick={() => setSelectedResource(resource)} style={{ padding: '16px', borderRadius: '8px', border: '1px solid #e2e8f0', backgroundColor: selectedResource?._id === resource._id ? '#ebf8ff' : '#ffffff', cursor: 'pointer', transition: 'all 0.2s ease', borderLeft: selectedResource?._id === resource._id ? '4px solid #4299e1' : '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: '16px', fontWeight: '600', color: selectedResource?._id === resource._id ? '#2b6cb0' : '#1a202c', marginBottom: '6px' }}>{resource.assessmentname || resource.name || 'Learning resource'}</div>
                   <div style={{ fontSize: '14px', color: '#718096', marginBottom: '6px' }}>Added: {resource.createdAt ? new Date(resource.createdAt).toLocaleDateString() : 'N/A'}</div>
                   <div style={{ fontSize: '14px', color: '#4a5568' }}>{resource.program} • {resource.track}</div>
                 </div>
@@ -1203,7 +1207,7 @@ const renderResources = () => {
             {selectedResource ? (
               <>
                 <div style={{ marginBottom: '30px' }}>
-                  <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#1a202c', marginBottom: '10px' }}>{selectedResource.assessmentname}</h2>
+                  <h2 style={{ fontSize: '24px', fontWeight: '700', color: '#1a202c', marginBottom: '10px' }}>{selectedResourceName}</h2>
                   <div style={{ display: 'flex', gap: '20px', fontSize: '14px', color: '#718096', marginBottom: '20px' }}>
                     <div><strong>Added:</strong> {selectedResource.createdAt ? new Date(selectedResource.createdAt).toLocaleDateString() : 'N/A'}</div>
                     <div><strong>Program:</strong> {selectedResource.program}</div>
@@ -1211,7 +1215,7 @@ const renderResources = () => {
                   </div>
                   {selectedResource.documentLink && (
                     <div style={{ marginBottom: '20px' }}>
-                      <button onClick={() => openDocumentModal(selectedResource.documentLink)} style={{ display: 'inline-block', padding: '12px 24px', backgroundColor: '#4299e1', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: '600', cursor: 'pointer' }}>View Document</button>
+                      <button onClick={() => openDocumentModal(selectedResource.documentLink, selectedResourceName)} style={{ display: 'inline-block', padding: '12px 24px', backgroundColor: '#4299e1', color: '#ffffff', border: 'none', borderRadius: '8px', fontWeight: '600', cursor: 'pointer' }}>Read / View Document</button>
                     </div>
                   )}
                   {websiteLink && <p><a href={websiteLink} target="_blank" rel="noopener noreferrer">Open website</a></p>}
@@ -2810,7 +2814,7 @@ const renderProjects = () => {
   // Modal component for viewing documents
   const renderDocumentModal = () => {
     if (!isModalOpen) return null;
-    return <DocumentViewer url={selectedDocument} onClose={closeDocumentModal} />;
+    return <DocumentViewer url={selectedDocument} title={selectedDocumentTitle} onClose={closeDocumentModal} />;
   };
 
   // Return appropriate component based on authentication state

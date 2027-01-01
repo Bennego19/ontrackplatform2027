@@ -10,7 +10,10 @@
 }
 
 .document-viewer__panel {
-  width: min(100%, 26rem);
+  display: flex;
+  flex-direction: column;
+  width: min(96vw, 72rem);
+  max-height: 92vh;
   padding: 1.5rem;
   border-radius: .75rem;
   background: #fff;
@@ -20,6 +23,7 @@
 
 .document-viewer__panel h3 { margin: 0; font-size: 1.2rem; font-weight: 700; }
 .document-viewer__panel p { margin: .75rem 0 1.25rem; }
+.document-viewer__preview { width: 100%; height: min(70vh, 52rem); margin: 1rem 0; border: 1px solid #e2e8f0; border-radius: .5rem; }
 .document-viewer__actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .document-viewer__actions button {
   min-height: 2.75rem;

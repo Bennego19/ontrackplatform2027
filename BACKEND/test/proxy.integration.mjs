@@ -94,6 +94,14 @@ test('frontend proxy reaches login and preserves programme and track access', as
     assert.equal(secondDashboardResources.body.some(item => item._id === resource._id), false);
     assert.equal(thirdDashboardResources.body.some(item => item._id === resource._id), false);
     const download = token => fetch(base + resource.document.relativePath, { headers: { Authorization: `Bearer ${token}` } });
+    const resourceDetails = await call(`/api/resources/${resource._id}`, 'GET', null, first.body.token);
+    assert.equal(resourceDetails.status, 200);
+    assert.equal(resourceDetails.body.name, 'Scoped resource');
+    assert.equal((await call(`/api/resources/${resource._id}`, 'GET', null, second.body.token)).status, 404);
+    const preview = await fetch(`${base}${resource.document.relativePath}?view=true`, { headers: { Authorization: `Bearer ${first.body.token}` } });
+    assert.equal(preview.headers.get('content-type'), 'text/plain; charset=utf-8');
+    assert.match(preview.headers.get('content-disposition'), /^inline;/);
+    assert.equal(await preview.text(), 'local proxy document');
     const firstDownload = await download(first.body.token);
     assert.match(firstDownload.headers.get('cache-control') || '', /no-store/i);
     assert.equal(await firstDownload.text(), 'local proxy document');

@@ -4,8 +4,23 @@ import db from '../db/conn.mjs';
 import { authenticateToken } from '../middleware/auth.js';
 import { contentVisibility } from '../utils/contentVisibility.mjs';
 import * as storage from '../services/fileStorage.mjs';
+import path from 'node:path';
 
 const router = express.Router();
+const contentTypes = {
+  '.pdf': 'application/pdf',
+  '.txt': 'text/plain; charset=utf-8',
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.doc': 'application/msword',
+  '.docx': 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  '.ppt': 'application/vnd.ms-powerpoint',
+  '.pptx': 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  '.xls': 'application/vnd.ms-excel',
+  '.xlsx': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+};
+
 router.get('/:id', authenticateToken, async (req, res) => {
   if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ID' });
   try {
@@ -30,13 +45,17 @@ router.get('/:id', authenticateToken, async (req, res) => {
     if (!record) return res.status(404).json({ error: 'File not found' });
     const metadata = await database.collection('uploads.files').findOne({ _id: fileId });
     if (!metadata) return res.status(404).json({ error: 'File not found' });
-    res.setHeader('Content-Type', 'application/octet-stream');
-    res.setHeader('Content-Disposition', `attachment; filename="${record.document.fileName}"`);
+    const fileName = record.document.fileName;
+    const contentType = contentTypes[path.extname(fileName).toLowerCase()] || 'application/octet-stream';
+    const canPreview = ['application/pdf', 'text/plain; charset=utf-8', 'image/png', 'image/jpeg'].includes(contentType);
+    res.setHeader('Content-Type', contentType);
+    res.setHeader('Content-Disposition', `${req.query.view === 'true' && canPreview ? 'inline' : 'attachment'}; filename="${fileName}"`);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     const stream = storage.open(database, fileId);
     stream.on('error', () => res.destroy());
     stream.pipe(res);
-  } catch {
+  } catch (error) {
+    console.error('File retrieval failed:', error);
     if (!res.headersSent) res.status(500).json({ error: 'Unable to download file' });
   }
 });

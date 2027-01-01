@@ -5,6 +5,7 @@ import * as resources from '../controllers/resources.mjs';
 
 const router = express.Router();
 router.get('/', authenticateToken, resources.list);
+router.get('/:id', authenticateToken, resources.get);
 router.post('/', authenticateAdmin, parseDocument, resources.create);
 router.patch('/:id', authenticateAdmin, parseDocument, resources.update);
 router.delete('/:id', authenticateAdmin, resources.remove);

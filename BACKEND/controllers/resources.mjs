@@ -13,6 +13,15 @@ export async function list(req, res) {
   catch { res.status(500).json({ error: 'Failed to fetch resources' }); }
 }
 
+export async function get(req, res) {
+  if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ error: 'Invalid ID' });
+  try {
+    const resource = await service.get(req.params.id, req.userType, req.dbUser);
+    if (!resource) return res.status(404).json({ error: 'Resource not found' });
+    res.json(resource);
+  } catch { res.status(500).json({ error: 'Failed to fetch resource' }); }
+}
+
 export async function create(req, res) {
   if (!validWebsiteLink(req.body?.websiteLink)) return res.status(400).json({ error: 'Invalid website link' });
   const { name, description, program, track, websiteLink } = req.body || {};
